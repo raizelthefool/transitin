@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { Place } from "@/lib/places";
-import PlaceArtwork from "@/components/place-artwork";
+import PlacePhoto from "@/components/place-photo";
 import PlaceMap from "@/components/place-map";
+import { formatDistance, type Place } from "@/lib/places";
 
 export default function ExplorePlaces({ places }: { places: Place[] }) {
   const [query, setQuery] = useState("");
@@ -14,7 +14,7 @@ export default function ExplorePlaces({ places }: { places: Place[] }) {
   const visiblePlaces = places.filter((place) => {
     const matchesQuery =
       normalizedQuery.length === 0 ||
-      `${place.name} ${place.description}`
+      `${place.name} ${place.category} ${place.description}`
         .toLocaleLowerCase("id")
         .includes(normalizedQuery);
     const matchesCategory = category === "all" || place.category === category;
@@ -28,8 +28,8 @@ export default function ExplorePlaces({ places }: { places: Place[] }) {
         <p className="explore-eyebrow">Discover the city</p>
         <h1>Jelajahi tempat di Malang</h1>
         <p>
-          Temukan tujuan untuk jalan-jalan. Informasi halte terdekat dan waktu
-          berjalan kaki belum tersedia karena belum terverifikasi.
+          Temukan destinasi dan kampus. Jarak ke halte kampus adalah perkiraan
+          dari data demo, bukan informasi layanan resmi.
         </p>
       </header>
 
@@ -115,9 +115,12 @@ export default function ExplorePlaces({ places }: { places: Place[] }) {
               href={`/explore/${place.slug}`}
               key={place.slug}
             >
-              <div className="place-card-artwork">
-                <PlaceArtwork kind={place.artwork} />
+              <div className="place-card-media">
+                <PlacePhoto place={place} className="place-card-photo" />
                 <span className="place-category">{place.category}</span>
+                <span className="place-photo-credit">
+                  Foto: {place.photo.artist} · {place.photo.licenseName}
+                </span>
               </div>
               <div className="place-card-content">
                 <h2>{place.name}</h2>
@@ -128,7 +131,9 @@ export default function ExplorePlaces({ places }: { places: Place[] }) {
                       <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
                       <circle cx="12" cy="10" r="2.5" />
                     </svg>
-                    Halte belum terverifikasi
+                    {place.transitAccess
+                      ? `≈ ${formatDistance(place.transitAccess.distanceMeters)} jalan ke ${place.transitAccess.stopName}`
+                      : "Halte belum terverifikasi"}
                   </span>
                   <strong>Lihat detail <span aria-hidden="true">→</span></strong>
                 </div>

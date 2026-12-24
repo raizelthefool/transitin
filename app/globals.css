@@ -1083,21 +1083,22 @@ button.route-corridor-card {
   box-shadow: 0 8px 24px rgb(25 46 63 / 8%);
 }
 
-.place-card-artwork {
+.place-card-media {
   position: relative;
   height: 176px;
   overflow: hidden;
   background: #e8efeb;
 }
 
-.place-card-artwork > svg {
+.place-card-photo {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
   transition: transform 250ms ease;
 }
 
-.place-card:hover .place-card-artwork > svg {
+.place-card:hover .place-card-photo {
   transform: scale(1.03);
 }
 
@@ -1111,6 +1112,21 @@ button.route-corridor-card {
   color: var(--foreground);
   font-size: 10px;
   font-weight: 700;
+}
+
+.place-photo-credit {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  max-width: calc(100% - 20px);
+  overflow: hidden;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: rgb(17 32 43 / 70%);
+  color: #fff;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .place-card-content {
@@ -1298,19 +1314,27 @@ button.route-corridor-card {
   margin: 0;
 }
 
-.place-detail-artwork {
+.place-detail-photo {
   display: block;
   width: 100%;
   height: 280px;
   overflow: hidden;
   border-radius: 12px;
   background: #e8efeb;
+  object-fit: cover;
 }
 
 .place-detail-figure figcaption {
   margin-top: 6px;
   color: var(--muted);
   font-size: 10px;
+}
+
+.place-detail-figure figcaption a {
+  color: var(--teal);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .place-transit-card {
@@ -1370,6 +1394,164 @@ button.route-corridor-card {
   font-weight: 700;
 }
 
+.place-journey-section {
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #f8fbfa;
+}
+
+.place-journey-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.place-journey-heading .explore-eyebrow {
+  margin: 0 0 5px;
+}
+
+.place-journey-heading h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+
+.place-journey-heading > p {
+  max-width: 340px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.place-journey-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(270px, 0.9fr);
+  gap: 12px;
+}
+
+.place-journey-leg {
+  position: relative;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: #fff;
+}
+
+.place-journey-step {
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: #e4f3ef;
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.place-journey-leg h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.place-journey-leg > p {
+  margin: 7px 0 12px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.place-journey-options {
+  display: grid;
+  gap: 7px;
+}
+
+.place-journey-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid #edf1f3;
+  border-radius: 8px;
+}
+
+.place-journey-option > div {
+  display: grid;
+  gap: 3px;
+}
+
+.place-journey-option strong {
+  color: var(--foreground);
+  font-size: 11px;
+}
+
+.place-journey-option span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.place-journey-option a,
+.place-journey-final-link {
+  flex: 0 0 auto;
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.place-journey-option a:hover,
+.place-journey-final-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.place-journey-details {
+  display: grid;
+  gap: 9px;
+  margin: 12px 0;
+}
+
+.place-journey-details > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 10px;
+}
+
+.place-journey-details dt {
+  color: var(--muted);
+}
+
+.place-journey-details dd {
+  margin: 0;
+  color: var(--foreground);
+  font-weight: 700;
+  text-align: right;
+}
+
+.place-journey-final-link {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: #eaf5f2;
+}
+
+.place-journey-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
 .place-routes-link:hover {
   background: #27475d;
 }
@@ -1424,7 +1606,7 @@ button.route-corridor-card {
     grid-template-columns: 1fr;
   }
 
-  .place-card-artwork {
+  .place-card-media {
     height: 190px;
   }
 
@@ -1440,8 +1622,29 @@ button.route-corridor-card {
     grid-template-columns: 1fr;
   }
 
-  .place-detail-artwork {
+  .place-detail-photo {
     height: 230px;
+  }
+
+  .place-journey-section {
+    padding: 13px;
+  }
+
+  .place-journey-heading {
+    display: grid;
+    gap: 7px;
+  }
+
+  .place-journey-heading h2 {
+    font-size: 17px;
+  }
+
+  .place-journey-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .place-journey-leg {
+    padding: 12px;
   }
 }
 
@@ -2629,7 +2832,7 @@ button.home-corridor-toggle:hover {
   gap: 12px;
 }
 
-.home-place-card .place-card-artwork {
+.home-place-card .place-card-media {
   height: clamp(130px, 17vw, 176px);
 }
 
@@ -2660,7 +2863,7 @@ button.home-corridor-toggle:hover {
   height: 12px;
 }
 
-.home-artwork-note {
+.home-photo-note {
   margin: 8px 0 0;
   color: var(--muted);
   font-size: 9px;
@@ -2951,7 +3154,7 @@ a.site-search-result:hover {
     grid-column: 1 / -1;
   }
 
-  .home-place-card:last-child .place-card-artwork {
+  .home-place-card:last-child .place-card-media {
     height: 180px;
   }
 }
@@ -3002,8 +3205,8 @@ a.site-search-result:hover {
     grid-column: auto;
   }
 
-  .home-place-card .place-card-artwork,
-  .home-place-card:last-child .place-card-artwork {
+  .home-place-card .place-card-media,
+  .home-place-card:last-child .place-card-media {
     height: 180px;
   }
 

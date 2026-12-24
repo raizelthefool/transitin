@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import InteractiveMap from "@/components/interactive-map";
-import PlaceArtwork from "@/components/place-artwork";
+import PlacePhoto from "@/components/place-photo";
 import type { Halte } from "@/lib/halte";
-import { getPlaceCategoryLabel, places } from "@/lib/places";
+import { formatDistance, getPlaceCategoryLabel, places } from "@/lib/places";
 
 function HeroArtwork() {
   return (
@@ -305,10 +305,13 @@ export default function HomePage({ stops }: { stops: Halte[] }) {
               href={`/explore/${place.slug}`}
               key={place.slug}
             >
-              <div className="place-card-artwork">
-                <PlaceArtwork kind={place.artwork} />
+              <div className="place-card-media">
+                <PlacePhoto place={place} className="place-card-photo" />
                 <span className="place-category">
                   {getPlaceCategoryLabel(place.category)}
+                </span>
+                <span className="place-photo-credit">
+                  Photo: {place.photo.artist} · {place.photo.licenseName}
                 </span>
               </div>
               <div className="place-card-content">
@@ -317,7 +320,9 @@ export default function HomePage({ stops }: { stops: Halte[] }) {
                 <div className="place-card-footer">
                   <span>
                     <LocationIcon />
-                    Stop not verified
+                    {place.transitAccess
+                      ? `~${formatDistance(place.transitAccess.distanceMeters)} walk to ${place.transitAccess.stopName}`
+                      : "Stop not verified"}
                   </span>
                   <strong>View details <span aria-hidden="true">→</span></strong>
                 </div>
@@ -325,8 +330,8 @@ export default function HomePage({ stops }: { stops: Halte[] }) {
             </Link>
           ))}
         </div>
-        <p className="home-artwork-note">
-          Destination artwork is illustrative and is not photographic documentation.
+        <p className="home-photo-note">
+          Photo credits and usage licenses are listed on each destination page.
         </p>
       </section>
     </main>
