@@ -46,9 +46,9 @@ export default function AboutPage() {
           </span>
           <h2>Peta dan data rute</h2>
           <p>
-            Peta dasar menggunakan tile OpenStreetMap. Garis rute
-            menghubungkan koordinat halte sampel; garis tersebut bukan geometri
-            jalan resmi.
+            Peta dasar dan jaringan jalan berasal dari OpenStreetMap; jalur
+            ilustratif dihitung dengan layanan OSRM berdasarkan koordinat halte
+            sampel, bukan geometri jalur bus resmi yang terverifikasi.
           </p>
         </article>
 

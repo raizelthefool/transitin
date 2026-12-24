@@ -12,9 +12,24 @@ import {
   useMap,
 } from "react-leaflet";
 import Link from "next/link";
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { hasHalteCoordinates } from "@/lib/halte";
 import type { LeafletMapProps } from "@/lib/map-types";
+import { fetchRoadGeometry } from "@/lib/road-routing";
+
+type RoadPathState =
+  | { status: "ready"; positions: LatLngTuple[] }
+  | { status: "error" };
+
+function getRouteKey(
+  corridor: number,
+  stops: readonly { id: number; latitude: number; longitude: number }[]
+) {
+  return JSON.stringify([
+    corridor,
+    stops.map((stop) => [stop.id, stop.latitude, stop.longitude]),
+  ]);
+}
 
 const defaultCenter: LatLngTuple = [-7.9666, 112.6326];
 const tileAttribution =
@@ -76,6 +91,8 @@ export default function LeafletMap({
   onBusMarkerClick,
 }: LeafletMapProps) {
   const [tileError, setTileError] = useState(false);
+  const [roadPaths, setRoadPaths] = useState<Record<string, RoadPathState>>({});
+  const routesRef = useRef(routes);
   const boundsKey = [
     ...routes.flatMap((route) =>
       route.stops
@@ -85,6 +102,14 @@ export default function LeafletMap({
     ...places.map((place) => `${place.latitude},${place.longitude}`),
     ...buses.map((bus) => `${bus.latitude},${bus.longitude}`),
   ].join(";");
+  const routingKey = JSON.stringify(
+    routes
+      .map((route) => {
+        const stops = route.stops.filter(hasHalteCoordinates);
+        return stops.length > 1 ? getRouteKey(route.corridor, stops) : null;
+      })
+      .filter((key): key is string => key !== null)
+  );
   const tileEventHandlers = useMemo(
     () => ({
       tileerror: () => setTileError(true),
@@ -92,6 +117,78 @@ export default function LeafletMap({
     }),
     []
   );
+
+  useEffect(() => {
+    routesRef.current = routes;
+  }, [routes]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const requests = routesRef.current.flatMap((route) => {
+      const stops = route.stops.filter(hasHalteCoordinates);
+      return stops.length > 1
+        ? [{ key: getRouteKey(route.corridor, stops), stops }]
+        : [];
+    });
+
+    Promise.all(
+      requests.map(async ({ key, stops }) => {
+        try {
+          const positions = await fetchRoadGeometry(stops, controller.signal);
+          return { key, state: { status: "ready", positions } as const };
+        } catch {
+          if (controller.signal.aborted) {
+            return null;
+          }
+
+          return { key, state: { status: "error" } as const };
+        }
+      })
+    ).then((results) => {
+      if (controller.signal.aborted) {
+        return;
+      }
+
+      setRoadPaths((current) => {
+        const next = { ...current };
+        for (const result of results) {
+          if (result) {
+            next[result.key] = result.state;
+          }
+        }
+        return next;
+      });
+    });
+
+    return () => controller.abort();
+  }, [routingKey]);
+
+  const routeStatus = routes.reduce(
+    (status, route) => {
+      const routeStops = route.stops.filter(hasHalteCoordinates);
+      if (routeStops.length < 2) {
+        return status;
+      }
+
+      const path = roadPaths[getRouteKey(route.corridor, routeStops)];
+      if (!path) {
+        status.loading = true;
+      } else if (path.status === "error") {
+        status.error = true;
+      }
+      return status;
+    },
+    { loading: false, error: false }
+  );
+  const mapStatusMessage = [
+    tileError ? "Peta gagal dimuat. Periksa koneksi internet Anda." : "",
+    routeStatus.error
+      ? "Garis jalan gagal dimuat. Halte tetap ditampilkan tanpa garis penghubung."
+      : "",
+    routeStatus.loading ? "Memuat garis jalan ilustratif..." : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <div
@@ -118,16 +215,16 @@ export default function LeafletMap({
         {routes.map((route) => {
           const routeStops = route.stops.filter(hasHalteCoordinates);
           const color = route.corridor === 2 ? "#ed741d" : "#3269e8";
+          const routeKey = getRouteKey(route.corridor, routeStops);
+          const roadPath = roadPaths[routeKey];
 
           return (
             <Fragment key={`route-${route.corridor}`}>
-              {routeStops.length > 1 ? (
+              {roadPath?.status === "ready" ? (
                 <Polyline
                   color={color}
                   opacity={0.88}
-                  positions={routeStops.map(
-                    (stop) => [stop.latitude, stop.longitude] as LatLngTuple
-                  )}
+                  positions={roadPath.positions}
                   weight={5}
                 />
               ) : null}
@@ -193,9 +290,9 @@ export default function LeafletMap({
           </Marker>
         ))}
       </MapContainer>
-      {tileError ? (
+      {mapStatusMessage ? (
         <p className="interactive-map-error" role="status">
-          Peta gagal dimuat. Periksa koneksi internet Anda.
+          {mapStatusMessage}
         </p>
       ) : null}
     </div>

@@ -161,8 +161,8 @@ export default function HomePage({ stops }: { stops: Halte[] }) {
               Malang, East Java
             </div>
             <p className="home-map-note">
-              Sample locations; route line is illustrative, not an official
-              road path.
+              Sample locations; road-following path is illustrative, not an
+              official bus route.
             </p>
           </div>
 

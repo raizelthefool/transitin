@@ -140,7 +140,8 @@ export default function BusTracker({ stops }: BusTrackerProps) {
               </span>
             </div>
             <p className="tracker-map-note">
-              Garis rute dan posisi kendaraan hanya untuk demonstrasi.
+              Garis jalan dan posisi kendaraan hanya untuk demonstrasi, bukan
+              data rute bus resmi.
             </p>
           </div>
         </div>
