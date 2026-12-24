@@ -146,8 +146,10 @@ export default function AiRoutePlanner({
           />
           <span>
             Saya setuju lokasi asal, tujuan, preferensi perjalanan, dan data
-            halte demo dikirim ke OpenAI untuk membuat panduan. API key tetap di
-            server. Jangan masukkan alamat rumah atau informasi sensitif.
+            halte demo dikirim ke Gemini untuk membuat panduan. Pada layanan
+            gratis, Google dapat menggunakan konten tersebut untuk meningkatkan
+            produknya. API key tetap di server. Jangan masukkan alamat rumah
+            atau informasi sensitif.
           </span>
         </label>
 

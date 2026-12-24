@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import OpenAI from "openai";
+import { ApiError, GoogleGenAI } from "@google/genai";
 import { db } from "@/lib/db";
 import {
   isAiRouteGuide,
@@ -16,7 +16,6 @@ const requestWindows = new Map<string, { count: number; resetAt: number }>();
 
 const guideSchema = {
   type: "object",
-  additionalProperties: false,
   properties: {
     title: { type: "string" },
     overview: { type: "string" },
@@ -24,7 +23,6 @@ const guideSchema = {
       type: "array",
       items: {
         type: "object",
-        additionalProperties: false,
         properties: {
           mode: {
             type: "string",
@@ -130,7 +128,7 @@ export async function POST(request: Request) {
     body.consent !== true
   ) {
     return jsonError(
-      "Isi lokasi asal dan tujuan, pilih preferensi, lalu setujui pengiriman data ke OpenAI.",
+      "Isi lokasi asal dan tujuan, pilih preferensi, lalu setujui pengiriman data ke Gemini.",
       400
     );
   }
@@ -139,10 +137,10 @@ export async function POST(request: Request) {
     return jsonError("Terlalu banyak permintaan. Coba lagi dalam beberapa menit.", 429);
   }
 
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return jsonError(
-      "AI belum dikonfigurasi. Tambahkan OPENAI_API_KEY ke .env.local lalu mulai ulang server.",
+      "AI belum dikonfigurasi. Tambahkan GEMINI_API_KEY ke .env.local lalu mulai ulang server.",
       503
     );
   }
@@ -226,26 +224,19 @@ export async function POST(request: Request) {
     },
   });
 
-  const client = new OpenAI({
-    apiKey,
-    maxRetries: 0,
-    timeout: 45_000,
-  });
+  const client = new GoogleGenAI({ apiKey });
 
   try {
-    const response = await client.responses.create({
-      model: process.env.OPENAI_MODEL?.trim() || "gpt-6.3-astra",
-      instructions,
+    const response = await client.interactions.create({
+      model: process.env.GEMINI_MODEL?.trim() || "gemini-4-hydrogen",
       input,
-      max_output_tokens: 900,
+      system_instruction: instructions,
+      generation_config: { max_output_tokens: 900 },
       store: false,
-      text: {
-        format: {
-          type: "json_schema",
-          name: "transitin_route_guide",
-          strict: true,
-          schema: guideSchema,
-        },
+      response_format: {
+        type: "text",
+        mime_type: "application/json",
+        schema: guideSchema,
       },
     });
 
@@ -268,24 +259,26 @@ export async function POST(request: Request) {
       headers: { "Cache-Control": "no-store" },
     });
   } catch (error) {
-    if (error instanceof OpenAI.APIError) {
-      console.error("OpenAI route guide request failed", {
+    if (error instanceof ApiError) {
+      console.error("Gemini route guide request failed", {
         status: error.status,
-        code: error.code,
       });
 
       if (error.status === 429) {
-        return jsonError("Kuota AI sedang penuh. Coba lagi nanti.", 429);
-      }
-      if (error.status === 401) {
         return jsonError(
-          "OpenAI menolak API key. Periksa OPENAI_API_KEY di .env.local.",
+          "Kuota gratis Gemini sedang penuh. Coba lagi nanti atau periksa kuota di Google AI Studio.",
+          429
+        );
+      }
+      if (error.status === 401 || error.status === 403) {
+        return jsonError(
+          "Gemini menolak API key. Periksa GEMINI_API_KEY di .env.local dan akses proyek Google AI Studio.",
           503
         );
       }
 
       return jsonError(
-        "Layanan OpenAI belum dapat membuat panduan. Periksa model dan coba lagi.",
+        "Gemini belum dapat membuat panduan. Periksa model, kuota gratis, dan akses proyek lalu coba lagi.",
         502
       );
     }

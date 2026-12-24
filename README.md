@@ -22,17 +22,23 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## AI route guide
 
-The route guide uses the OpenAI API from a server-side Route Handler. Add
-`OPENAI_API_KEY` to `.env.local` (append it without replacing existing values,
-such as `DATABASE_URL`). `OPENAI_MODEL` is optional and defaults to
-`gpt-6.3-astra`; see `.env.example` for the variable names.
+The route guide uses the Gemini API through the Google GenAI SDK in a
+server-side Route Handler. Create an API key in
+[Google AI Studio](https://aistudio.google.com/apikey), then append
+`GEMINI_API_KEY` to `.env.local` without replacing existing values such as
+`DATABASE_URL`. `GEMINI_MODEL` is optional and defaults to
+`gemini-4-hydrogen`; see `.env.example` for the variable names.
 
-The browser never receives the API key. After the user gives consent, their
-origin, destination, travel preference, and the demo stop data are sent to
-OpenAI to create a guide. The stop data is not an official or live service;
-the AI must not be treated as confirmation of routes, fares, or schedules.
-The built-in request limit is per server process, so configure a durable rate
-limiter before deploying multiple app instances.
+The Gemini API offers a free tier with limited quotas; availability and limits
+may change. Google may use content sent through the free tier to improve its
+products. The planner asks for consent before sending the origin, destination,
+travel preference, and demo stop data. Do not enter a home address or other
+sensitive information. The browser never receives the API key.
+
+The stop data is not an official or live service, and the AI must not be
+treated as confirmation of routes, fares, or schedules. The built-in request
+limit is per server process, so configure a durable rate limiter before
+deploying multiple app instances.
 
 ## Learn More
 
