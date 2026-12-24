@@ -44,7 +44,8 @@ function RouteMap({
         <p className="route-map-empty">Koordinat halte belum tersedia.</p>
       ) : null}
       <p className="route-map-note">
-        Garis mengikuti jalan sebagai ilustrasi, bukan jalur bus resmi terverifikasi.
+        Data halte belum terverifikasi; garis jalan hanya ilustrasi dan bukan
+        rute bus resmi.
       </p>
     </div>
   );

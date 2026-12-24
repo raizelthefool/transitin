@@ -2,7 +2,6 @@
 
 import L, { type LatLngTuple } from "leaflet";
 import {
-  CircleMarker,
   MapContainer,
   Marker,
   Polyline,
@@ -49,6 +48,22 @@ const busIcon = L.divIcon({
   iconSize: [38, 38],
   iconAnchor: [19, 19],
 });
+
+function createStopIcon(color: string) {
+  return L.divIcon({
+    className: "leaflet-stop-icon",
+    html: `<span aria-hidden="true" style="--stop-color:${color}"><svg viewBox="0 0 24 24"><path d="M3 9h18L12 4 3 9Zm2 1v9m14-9v9M5 13h14M8 19v2m8-2v2"/></svg></span>`,
+    iconSize: [32, 32],
+    iconAnchor: [16, 16],
+    popupAnchor: [0, -18],
+  });
+}
+
+const stopIcons = {
+  corridorOne: createStopIcon("#3269e8"),
+  corridorTwo: createStopIcon("#ed741d"),
+  selected: createStopIcon("#07877f"),
+};
 
 function FitMapBounds({ boundsKey }: { boundsKey: string }) {
   const map = useMap();
@@ -229,22 +244,60 @@ export default function LeafletMap({
                 />
               ) : null}
               {routeStops.map((stop) => (
-                <CircleMarker
-                  center={[stop.latitude, stop.longitude]}
-                  color={color}
-                  fillColor={
-                    stop.id === route.selectedStopId ? "#07877f" : "#ffffff"
+                <Marker
+                  alt={stop.name}
+                  icon={
+                    stop.id === route.selectedStopId
+                      ? stopIcons.selected
+                      : route.corridor === 2
+                        ? stopIcons.corridorTwo
+                        : stopIcons.corridorOne
                   }
-                  fillOpacity={1}
                   key={`stop-${stop.id}`}
-                  radius={stop.id === route.selectedStopId ? 7 : 4}
-                  weight={2}
+                  position={[stop.latitude, stop.longitude]}
+                  title={stop.name}
                 >
-                  <Popup>
-                    <strong>{stop.name}</strong>
-                    {stop.note ? <p>Lokasi halte perlu diverifikasi.</p> : null}
+                  <Popup maxWidth={280} minWidth={140}>
+                    <div className="stop-popup">
+                      <header className="stop-popup-heading">
+                        <p>Informasi halte</p>
+                        <strong>{stop.name}</strong>
+                        <span>Malang, Jawa Timur · Data sampel</span>
+                      </header>
+                      <section className="stop-popup-section">
+                        <strong>Informasi perjalanan</strong>
+                        <div className="stop-popup-field">
+                          <span>Koridor dan arah</span>
+                          <b>K{route.corridor} · {stop.direction}</b>
+                        </div>
+                        <div className="stop-popup-field">
+                          <span>Informasi layanan</span>
+                          <b>Belum tersedia</b>
+                        </div>
+                        <div className="stop-popup-field">
+                          <span>Kedatangan bus</span>
+                          <b>Belum tersedia</b>
+                        </div>
+                      </section>
+                      {stop.note ? (
+                        <p className="stop-popup-note">
+                          Lokasi halte perlu diverifikasi.
+                        </p>
+                      ) : null}
+                      <Link
+                        className="stop-popup-link"
+                        href={`/routes?corridor=${route.corridor}&direction=${encodeURIComponent(stop.direction)}&stop=${encodeURIComponent(stop.name)}`}
+                      >
+                        Lihat detail halte
+                        <span aria-hidden="true">→</span>
+                      </Link>
+                      <p className="stop-popup-disclaimer">
+                        Data halte masih sampel dan belum terverifikasi sebagai
+                        informasi resmi.
+                      </p>
+                    </div>
                   </Popup>
-                </CircleMarker>
+                </Marker>
               ))}
             </Fragment>
           );
