@@ -6,6 +6,9 @@ import { hasHalteCoordinates, type Halte } from "@/lib/halte";
 
 interface RouteExplorerProps {
   stops: Halte[];
+  initialCorridor?: number;
+  initialDirection?: string;
+  initialStop?: string;
 }
 
 const corridorNumbers = [1, 2];
@@ -47,17 +50,35 @@ function RouteMap({
   );
 }
 
-export default function RouteExplorer({ stops }: RouteExplorerProps) {
+export default function RouteExplorer({
+  stops,
+  initialCorridor,
+  initialDirection = "",
+  initialStop = "",
+}: RouteExplorerProps) {
   const availableCorridors = corridorNumbers.map((number) => ({
     number,
     stops: stops.filter((stop) => stop.corridor === number),
   }));
   const firstAvailableCorridor =
     availableCorridors.find((corridor) => corridor.stops.length > 0)?.number ?? 1;
-  const [corridorNumber, setCorridorNumber] = useState(firstAvailableCorridor);
-  const [direction, setDirection] = useState("");
-  const [search, setSearch] = useState("");
-  const [selectedStopId, setSelectedStopId] = useState<number | null>(null);
+  const requestedCorridor =
+    initialCorridor !== undefined &&
+    availableCorridors.some((corridor) => corridor.number === initialCorridor)
+      ? initialCorridor
+      : firstAvailableCorridor;
+  const [corridorNumber, setCorridorNumber] = useState(requestedCorridor);
+  const [direction, setDirection] = useState(initialDirection);
+  const [search, setSearch] = useState(initialStop);
+  const [selectedStopId, setSelectedStopId] = useState<number | null>(() => {
+    const matchingStop = stops.find(
+      (stop) =>
+        stop.corridor === requestedCorridor &&
+        stop.name === initialStop &&
+        stop.direction === initialDirection
+    );
+    return matchingStop?.id ?? null;
+  });
 
   const corridorStops = stops.filter((stop) => stop.corridor === corridorNumber);
   const directions = [...new Set(corridorStops.map((stop) => stop.direction))];

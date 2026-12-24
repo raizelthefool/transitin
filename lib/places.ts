@@ -10,6 +10,16 @@ export interface Place {
   artwork: PlaceArtworkKind;
 }
 
+const placeCategoryLabels: Record<string, string> = {
+  "Destinasi wisata": "Tourist attraction",
+  "Taman & ruang publik": "Park & public space",
+  "Bangunan bersejarah": "Historical landmark",
+};
+
+export function getPlaceCategoryLabel(category: string) {
+  return placeCategoryLabels[category] ?? category;
+}
+
 export const places: Place[] = [
   {
     slug: "kampung-warna-warni",

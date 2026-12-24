@@ -1,25 +1,30 @@
+import type { Metadata } from "next";
+import HomePage from "@/components/home-page";
+import type { Halte } from "@/lib/halte";
 import { db } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
+export const metadata: Metadata = {
+  title: "Malang Transit | Jelajahi Malang",
+  description:
+    "Jelajahi rute Trans Jatim, lihat peta halte, dan temukan tempat menarik di Malang.",
+};
+
 export default async function Page() {
-  const { rows } = await db.query(
-    "SELECT id, arah, nama FROM halte WHERE koridor = 1 ORDER BY arah, urutan"
+  const { rows } = await db.query<Halte>(
+    `SELECT
+      id,
+      koridor AS corridor,
+      arah AS direction,
+      urutan AS "stopOrder",
+      nama AS name,
+      latitude,
+      longitude,
+      catatan AS note
+    FROM halte
+    ORDER BY koridor, arah, urutan`
   );
-  const arah = [...new Set(rows.map((r) => r.arah))];
-  return (
-    <main className="mx-auto max-w-3xl p-6">
-      <h1 className="text-3xl font-bold">Transitin</h1>
-      <div className="mt-6 grid gap-8 sm:grid-cols-2">
-        {arah.map((a) => (
-          <section key={a}>
-            <h2 className="font-semibold">Koridor 1 {a}</h2>
-            <ol className="mt-2 list-decimal pl-6">
-              {rows.filter((r) => r.arah === a).map((r) => <li key={r.id}>{r.nama}</li>)}
-            </ol>
-          </section>
-        ))}
-      </div>
-    </main>
-  );
+
+  return <HomePage stops={rows} />;
 }

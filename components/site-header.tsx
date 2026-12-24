@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import SiteBrand from "@/components/site-brand";
+import SiteSearch from "@/components/site-search";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -40,13 +41,7 @@ export default function SiteHeader() {
         </nav>
 
         <div className="site-header-actions">
-          <Link className="site-search-link" href="/explore">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="10.8" cy="10.8" r="6.3" />
-              <path d="m15.5 15.5 4 4" />
-            </svg>
-            <span>Search</span>
-          </Link>
+          <SiteSearch />
           <Link
             className={`site-tracker-link${pathname.startsWith("/tracking") ? " is-active" : ""}`}
             href="/tracking"
