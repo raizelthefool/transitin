@@ -224,11 +224,17 @@ export async function POST(request: Request) {
     },
   });
 
-  const client = new GoogleGenAI({ apiKey });
+  const client = new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      timeout: 45_000,
+      retryOptions: { attempts: 1 },
+    },
+  });
 
   try {
     const response = await client.interactions.create({
-      model: process.env.GEMINI_MODEL?.trim() || "gemini-4-hydrogen",
+      model: process.env.GEMINI_MODEL?.trim() || "gemini-3.1-flash-lite",
       input,
       system_instruction: instructions,
       generation_config: { max_output_tokens: 900 },
@@ -259,21 +265,34 @@ export async function POST(request: Request) {
       headers: { "Cache-Control": "no-store" },
     });
   } catch (error) {
-    if (error instanceof ApiError) {
+    const status =
+      error instanceof ApiError
+        ? error.status
+        : isRecord(error) && typeof error.status === "number"
+          ? error.status
+          : undefined;
+    if (status !== undefined) {
       console.error("Gemini route guide request failed", {
-        status: error.status,
+        name: error instanceof Error ? error.name : "Unknown AI error",
+        status,
       });
 
-      if (error.status === 429) {
+      if (status === 429) {
         return jsonError(
           "Kuota gratis Gemini sedang penuh. Coba lagi nanti atau periksa kuota di Google AI Studio.",
           429
         );
       }
-      if (error.status === 401 || error.status === 403) {
+      if (status === 401 || status === 403) {
         return jsonError(
           "Gemini menolak API key. Periksa GEMINI_API_KEY di .env.local dan akses proyek Google AI Studio.",
           503
+        );
+      }
+      if (status >= 500) {
+        return jsonError(
+          "Gemini mengalami gangguan sementara. Coba lagi beberapa menit lagi.",
+          502
         );
       }
 

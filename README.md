@@ -27,7 +27,7 @@ server-side Route Handler. Create an API key in
 [Google AI Studio](https://aistudio.google.com/apikey), then append
 `GEMINI_API_KEY` to `.env.local` without replacing existing values such as
 `DATABASE_URL`. `GEMINI_MODEL` is optional and defaults to
-`gemini-4-hydrogen`; see `.env.example` for the variable names.
+`gemini-3.1-flash-lite`; see `.env.example` for the variable names.
 
 The Gemini API offers a free tier with limited quotas; availability and limits
 may change. Google may use content sent through the free tier to improve its
