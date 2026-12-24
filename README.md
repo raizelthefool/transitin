@@ -20,6 +20,20 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## AI route guide
+
+The route guide uses the OpenAI API from a server-side Route Handler. Add
+`OPENAI_API_KEY` to `.env.local` (append it without replacing existing values,
+such as `DATABASE_URL`). `OPENAI_MODEL` is optional and defaults to
+`gpt-6.3-astra`; see `.env.example` for the variable names.
+
+The browser never receives the API key. After the user gives consent, their
+origin, destination, travel preference, and the demo stop data are sent to
+OpenAI to create a guide. The stop data is not an official or live service;
+the AI must not be treated as confirmation of routes, fares, or schedules.
+The built-in request limit is per server process, so configure a durable rate
+limiter before deploying multiple app instances.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

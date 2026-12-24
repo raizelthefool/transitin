@@ -130,6 +130,13 @@ export default function HomePage({ stops }: { stops: Halte[] }) {
               </svg>
               Find Nearby Places
             </Link>
+            <Link className="home-secondary-action" href="/guide">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z" />
+                <path d="M4 5.5v15M8 7h8M8 11h6" />
+              </svg>
+              AI Trip Guide
+            </Link>
           </div>
         </div>
         <HeroArtwork />
