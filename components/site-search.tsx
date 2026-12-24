@@ -236,7 +236,7 @@ export default function SiteSearch() {
       >
         <div className="site-search-dialog-content">
           <div className="site-search-dialog-heading">
-            <h2 id="site-search-title">Search Malang Transit</h2>
+            <h2 id="site-search-title">Search Transitin</h2>
             <button
               aria-label="Close search"
               className="site-search-close"

@@ -3,7 +3,7 @@ import ExplorePlaces from "@/components/explore-places";
 import { places } from "@/lib/places";
 
 export const metadata: Metadata = {
-  title: "Jelajahi Tempat | Malang Transit",
+  title: "Jelajahi Tempat | Transitin",
   description: "Temukan destinasi dan ruang publik di Kota Malang.",
 };
 

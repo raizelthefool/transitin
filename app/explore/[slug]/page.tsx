@@ -17,10 +17,10 @@ export async function generateMetadata({
 
   return place
     ? {
-        title: `${place.name} | Malang Transit`,
+        title: `${place.name} | Transitin`,
         description: place.description,
       }
-    : { title: "Destinasi tidak ditemukan | Malang Transit" };
+    : { title: "Destinasi tidak ditemukan | Transitin" };
 }
 
 export default async function PlaceDetailPage({

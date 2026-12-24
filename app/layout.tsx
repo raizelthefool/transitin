@@ -17,8 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Malang Transit",
-  description: "Jelajahi rute Trans Jatim dan tempat menarik di Malang.",
+  title: "Transitin",
+  description:
+    "Temukan tempat menarik dan jelajahi transportasi umum di kota Anda. Demo saat ini menggunakan data Malang.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -39,7 +40,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <footer className="site-footer">
             <div className="site-footer-inner">
               <SiteBrand />
-              <p className="site-footer-tagline">Jelajahi Malang. Bergerak lebih cerdas.</p>
+              <p className="site-footer-tagline">
+                Jelajahi kota. Bergerak lebih cerdas.
+              </p>
               <Link className="site-footer-link" href="/about#data">
                 Data &amp; acknowledgments <span aria-hidden="true">↗</span>
               </Link>

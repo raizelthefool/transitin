@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Tentang | Malang Transit",
+  title: "Tentang | Transitin",
   description:
-    "Tentang prototipe Malang Transit, sumber peta, dan batasan informasi yang ditampilkan.",
+    "Tentang visi Transitin, sumber peta, dan cakupan data demo yang saat ini tersedia.",
 };
 
 export default function AboutPage() {
@@ -12,11 +12,11 @@ export default function AboutPage() {
     <main className="about-page">
       <header className="about-intro">
         <p className="about-eyebrow">About this project</p>
-        <h1>Kenali Malang. Bergerak lebih cerdas.</h1>
+        <h1>Jelajahi kota. Bergerak lebih cerdas.</h1>
         <p>
-          Malang Transit adalah prototipe berfokus pada Kota Malang untuk
-          menjelajahi layanan Trans Jatim dan menemukan tempat menarik di
-          sekitarnya.
+          Transitin dirancang untuk membantu pengguna menemukan tempat menarik
+          dan memahami pilihan transportasi umum di kota mereka. Prototipe ini
+          dimulai dari Malang; cakupan kota lain belum tersedia.
         </p>
       </header>
 
@@ -31,9 +31,9 @@ export default function AboutPage() {
           </span>
           <h2>Data koridor</h2>
           <p>
-            Data halte yang tersedia saat ini mencakup Koridor 1 dalam dua arah.
-            Data Koridor 2 belum tersedia, dan beberapa koordinat masih perlu
-            diverifikasi.
+            Demo Malang saat ini mencakup Koridor 1 dalam dua arah. Data
+            Koridor 2 dan kota lain belum tersedia, dan beberapa koordinat
+            masih perlu diverifikasi.
           </p>
         </article>
 

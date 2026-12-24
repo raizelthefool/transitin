@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function SiteBrand() {
   return (
-    <Link className="site-brand" href="/" aria-label="Malang Transit, beranda">
+    <Link className="site-brand" href="/" aria-label="Transitin, beranda">
       <span className="site-brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none">
           <rect x="5" y="3.5" width="14" height="15" rx="3" />
@@ -10,7 +10,7 @@ export default function SiteBrand() {
           <path d="M8 10h8" />
         </svg>
       </span>
-      <span>Malang <strong>Transit</strong></span>
+      <span>Transit<strong>in</strong></span>
     </Link>
   );
 }

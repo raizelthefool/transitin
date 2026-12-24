@@ -6,7 +6,7 @@ import { db } from "@/lib/db";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Malang Transit | Jelajahi Malang",
+  title: "Jelajahi Malang | Transitin",
   description:
     "Jelajahi rute Trans Jatim, lihat peta halte, dan temukan tempat menarik di Malang.",
 };
