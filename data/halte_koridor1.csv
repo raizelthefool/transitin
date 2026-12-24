@@ -1,0 +1,70 @@
+﻿koridor,arah,urutan,nama_halte,latitude,longitude,titik_osm,catatan
+1,ke Batu,0,Terminal Hamid Rusdi,-8.0263975,112.6440905,Terminal Hamid Rusdi,
+1,ke Batu,1,GOR Ken Arok 1,-8.0127248,112.6436057,GOR Ken Arok,
+1,ke Batu,2,Ki Ageng Gribig,-7.9800675,112.6681782,Kampus 2 UM,"cocokan perkiraan, cek"
+1,ke Batu,3,Terminal Madyopuro,-7.9747328,112.6706513,Terminal Madyopuro,
+1,ke Batu,4,Sawojajar 1,-7.9811627,112.655227,Living Plaza 1,"cocokan perkiraan, cek"
+1,ke Batu,5,Stasiun Malang Kotabaru Barat,-7.977274,112.6368473,Pintu Barat St.Malang Kota Baru,
+1,ke Batu,6,Kajoetangan,-7.980011,112.6300313,Kajoetangan,
+1,ke Batu,7,Kawi 1,-7.9775711,112.622871,MOG 1,"cocokan perkiraan, cek"
+1,ke Batu,8,Ijen 1,-7.9648599,112.6248706,Ijen 1,
+1,ke Batu,9,Veteran 1,-7.9570529,112.6171576,Matos 1,"cocokan perkiraan, cek"
+1,ke Batu,10,Ketawanggede 1,-7.950674,112.6088503,UIN Malik Ibrahim 1,"cocokan perkiraan, cek"
+1,ke Batu,11,Dinoyo 1,-7.9365979,112.6056838,UNISMA 1,"cocokan perkiraan, cek"
+1,ke Batu,12,Terminal Landungsari,-7.92467,112.5977505,Terminal Landungsari,
+1,ke Batu,13,Raya Tlogomas 1,-7.9209735,112.5948208,UMM 1,"cocokan perkiraan, cek"
+1,ke Batu,14,Sengkaling 1,-7.9158588,112.5870509,Sengkaling 1,
+1,ke Batu,15,Dau 1,-7.9166061,112.5830457,Dau 1,
+1,ke Batu,16,Mulyoagung 1,-7.9231321,112.5807959,Mulyoagung,"cocokan perkiraan, cek"
+1,ke Batu,17,Perempatan Semanding 1,-7.9226541,112.5756938,Perempatan Semanding 1,
+1,ke Batu,18,Sumber Sekar 1,-7.9203836,112.566247,Kantor Desa Sumbersekar 1,"cocokan perkiraan, cek"
+1,ke Batu,19,Banjartengah 1,-7.9163495,112.5666677,Villa Podorukun 1,"cocokan perkiraan, cek"
+1,ke Batu,20,Kampung Dokar Banjar 1,-7.9152382,112.5643207,Kampung Dokar Banjar 1,
+1,ke Batu,21,Kelurahan Junrejo 1,-7.9110186,112.5598292,Kelurahan Junrejo 1,
+1,ke Batu,22,Kecamatan Junrejo 1,-7.9105836,112.5575636,Kecamatan Junrejo 1,
+1,ke Batu,23,Gangsiran Wetan,-7.9131745,112.5492153,Batu Economis Park 1,"cocokan perkiraan, cek"
+1,ke Batu,24,Gangsiran Puthuk 1,-7.9162332,112.540367,Gangsiran Puthuk 1,
+1,ke Batu,25,Jalibar Tlekung 1,-7.9128819,112.537843,Jalibar Tlekung 1,
+1,ke Batu,26,Balai Desa Tlekung 1,-7.9113543,112.5389409,Balai Desa Tlekung,"cocokan perkiraan, cek"
+1,ke Batu,27,Krajan Tlekung 1,-7.9083872,112.5383224,Krajan Tlekung 1,
+1,ke Batu,28,RS Baptis 1,-7.906429,112.5369508,RS Baptis 1,
+1,ke Batu,29,Kementan BSIP 1,-7.903116,112.5363629,Tlekung 1,"cocokan perkiraan, cek"
+1,ke Batu,30,Oro-oro Ombo 1,-7.8959232,112.5338771,BNS 1,"cocokan perkiraan, cek"
+1,ke Batu,31,Bukit Panderman 1,-7.8903193,112.5319181,Bukit Panderman 1,
+1,ke Batu,32,Oro-oro Ombo 3,-7.887328,112.5304146,Jatim Park 1,"cocokan perkiraan, cek"
+1,ke Batu,33,Terminal Batu,-7.8820025,112.5331289,Terminal Batu,
+1,ke Hamid Rusdi,0,Terminal Batu,-7.8820025,112.5331289,Terminal Batu,
+1,ke Hamid Rusdi,1,Oro-oro Ombo 4,-7.8881069,112.5297169,Jatim Park 2,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,2,Bukit Panderman 2,-7.8899756,112.5317863,Bukit Panderman 2,
+1,ke Hamid Rusdi,3,Oro-oro Ombo 2,-7.895852,112.5340015,BNS 2,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,4,Kementan BSIP 2,-7.9030923,112.5364925,Tlekung 2,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,5,RS Baptis 2,-7.9068089,112.5373133,RS Baptis 2,
+1,ke Hamid Rusdi,6,Krajan Tlekung 2,-7.9082838,112.5383765,Krajan Tlekung 2,
+1,ke Hamid Rusdi,7,Balai Desa Tlekung 2,-7.9113543,112.5389409,Balai Desa Tlekung,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,8,Jalibar Tlekung 2,-7.9128337,112.5379395,Jalibar Tlekung 2,
+1,ke Hamid Rusdi,9,Gangsiran Puthuk 2,-7.9161449,112.5402378,Gangsiran Puthuk 2,
+1,ke Hamid Rusdi,10,Gangsiran Wetan,-7.9130219,112.5492307,Batu Economis Park 2,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,11,Kecamatan Junrejo 2,-7.9105299,112.5572436,Kecamatan Junrejo 2,
+1,ke Hamid Rusdi,12,Kelurahan Junrejo 2,-7.9109955,112.5599529,Kelurahan Junrejo 2,
+1,ke Hamid Rusdi,13,Kampung Dokar Banjar 2,-7.9147475,112.5640262,Kampung Dokar Banjar 2,
+1,ke Hamid Rusdi,14,Banjartengah 2,-7.916332,112.5670545,Villa Podorukun 2,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,15,Sumber Sekar 2,-7.9207192,112.5663028,Kantor Desa Sumbersekar 2,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,16,Perempatan Semanding 2,-7.922378,112.5753684,Perempatan Semanding 2,
+1,ke Hamid Rusdi,17,Mulyoagung 2,-7.9225235,112.5813109,SDN Mulyoagung,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,18,Dau 2,-7.9145935,112.5838881,Dau 2,
+1,ke Hamid Rusdi,19,Sengkaling 2,-7.915505,112.5868741,Sengkaling 2,
+1,ke Hamid Rusdi,20,Raya Tlogomas 2,-7.9219042,112.5959445,UMM 2,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,21,Terminal Landungsari,-7.92467,112.5977505,Terminal Landungsari,
+1,ke Hamid Rusdi,22,Dinoyo 2,-7.9380719,112.6068482,UNISMA 2,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,23,Ketawanggede 2,-7.950579,112.6089563,UIN Malik Ibrahim 2,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,24,Veteran 2,-7.9565879,112.616886,Matos 2,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,25,Ijen 2,-7.9669012,112.6243532,Ijen 2,
+1,ke Hamid Rusdi,26,Kawi 2,-7.9787495,112.6246202,MOG 2,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,27,Kajoetangan,-7.980011,112.6300313,Kajoetangan,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,28,Stasiun Malang Kotabaru Timur,-7.9780947,112.6380184,Pintu Timur St.Malang Kota Baru,
+1,ke Hamid Rusdi,29,Pasar Bunulrejo,-7.9728646,112.64581,Pasar Bunulrejo 2,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,30,Sawojajar 2,-7.9813353,112.6553311,Living Plaza 2,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,31,Ki Ageng Gribig,-7.9800675,112.6681782,Kampus 2 UM,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,32,Terminal Madyopuro,-7.9747328,112.6706513,Terminal Madyopuro,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,33,GOR Ken Arok 2,-8.0127248,112.6436057,GOR Ken Arok,"cocokan perkiraan, cek"
+1,ke Hamid Rusdi,34,Terminal Hamid Rusdi,-8.0263975,112.6440905,Terminal Hamid Rusdi,
